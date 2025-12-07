@@ -136,12 +136,12 @@ function LoginModal({ isCustomer }: LoginModalProps) {
           </div>
         </CardHeader>
         <CardContent>
-          {!isCustomer ? (
-            <Form {...form}>
-              <form
-                onSubmit={form.handleSubmit(handleLogin)}
-                className="space-y-8 w-full mx-auto"
-              >
+          <Form {...form}>
+            <form
+              onSubmit={form.handleSubmit(handleLogin)}
+              className="space-y-8 w-full mx-auto"
+            >
+              {!isCustomer ? (
                 <FormField
                   control={form.control}
                   name="username"
@@ -155,70 +155,43 @@ function LoginModal({ isCustomer }: LoginModalProps) {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Password</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="password"
-                          placeholder="password..."
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading ? "Logging in..." : "Login as Manager"}
-                </Button>
-              </form>
-            </Form>
-          ) : (
-            <Form {...form}>
-              <form
-                onSubmit={form.handleSubmit(handleLogin)}
-                className="space-y-8 w-full mx-auto"
-              >
+              ) : (
                 <FormField
                   control={form.control}
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
+                      <FormLabel>Phone</FormLabel>
                       <FormControl>
-                        <Input placeholder="phone number..." {...field} />
+                        <Input placeholder="phone..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Password</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="password"
-                          placeholder="password..."
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" disabled={isLoading}>
-                  Login
-                </Button>
-              </form>
-            </Form>
-          )}
+              )}
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        placeholder="password..."
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" disabled={isLoading}>
+                Login
+              </Button>
+            </form>
+          </Form>
         </CardContent>
       </Card>
     </div>
