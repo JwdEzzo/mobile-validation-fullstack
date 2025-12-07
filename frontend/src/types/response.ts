@@ -12,8 +12,16 @@ export interface MobileValidationResponseDto {
   message: string;
 }
 
-export interface LoginResponseDto {
+export interface CustomerLoginResponseDto {
   token: string;
   phone: string;
   message: string;
+  role?: string;
+}
+
+export interface ManagerLoginResponseDto {
+  token: string;
+  username: string;
+  message: string;
+  role?: string;
 }

@@ -8,5 +8,7 @@ export const useAuth = () => {
     isAuthenticated: auth.isAuthenticated,
     token: auth.token,
     phone: auth.phone,
+    username: auth.username,
+    role: auth.role,
   };
 };

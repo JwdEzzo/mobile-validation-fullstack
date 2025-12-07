@@ -33,3 +33,8 @@ export interface LoginRequestDto {
   phone: string;
   password: string;
 }
+
+export interface ManagerLoginRequestDto {
+  username: string;
+  password: string;
+}

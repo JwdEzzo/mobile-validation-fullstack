@@ -46,7 +46,7 @@ import type { Item } from "@/types/model";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 
-// Create a function that returns columns with access to navigate and delete
+//  function that returns columns with access to navigate and delete
 const createColumns = (
   navigate: ReturnType<typeof useNavigate>,
   handleDelete: (itemId: string) => void
@@ -181,7 +181,7 @@ function ItemsTable() {
     }
   }
 
-  // Create columns with navigate and delete functions
+  // columns with navigate and delete functions
   const columns = React.useMemo(
     () => createColumns(navigate, handleDelete),
     [navigate]

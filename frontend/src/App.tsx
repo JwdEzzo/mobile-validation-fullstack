@@ -4,7 +4,6 @@ import { ThemeProvider } from "./theme/ThemeProvider";
 import { store } from "./store/store";
 import ItemsTable from "./pages/items/ItemsTable";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import LoginPage from "./pages/login/LoginPage";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import CustomerDashboard from "./pages/customers/CustomerDashboard";
 import EditCustomer from "./pages/customers/EditCustomer";
@@ -13,6 +12,8 @@ import SubmitAnotherOrder from "./pages/orders/SubmitAnotherOrder";
 import { EditOrderRouted } from "./pages/orders/EditOrder";
 import EditItem from "./pages/items/EditItem";
 import CreateItem2 from "./pages/items/CreateItem2";
+import { CustomerLoginPage2Routed } from "./pages/login/CustomerLoginPage2";
+import { ManagerLoginPage2Routed } from "./pages/login/ManagerLoginPage2";
 
 function App() {
   return (
@@ -83,7 +84,8 @@ function App() {
             />
 
             <Route path="/" element={<SubmitOrderRouted />} />
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/login" element={<CustomerLoginPage2Routed />} />
+            <Route path="/managerlogin" element={<ManagerLoginPage2Routed />} />
           </Routes>
         </BrowserRouter>
       </ThemeProvider>
